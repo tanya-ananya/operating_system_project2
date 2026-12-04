@@ -1,0 +1,23 @@
+This test was run in Section One's progeamming. After adding another seed at the end of evidence/test1/public_test1.cfg (this was run in config/ to test), the output was seed = 8. The duplicate seed was not flagged for an error. 
+
+After tracing the Config file (the currently tested one is copied in evidence/test1/Config.java), the issue is there isn't a proper check for duplicate seeds. Another issue was found where the check for empty lines is using line.isBlank instead of line.isEmpty. AI was used to debug at this error.
+
+Changes identified and made:
+(line.isBlank() && line.startsWith("#")) changed to (line.isEmpty() || line.startsWith("#"))
+
+Added a check for duplicate keys:
+if (values.containsKey(key)) {
+    throw new IllegalArgumentException("Duplicate key: " + key);
+}
+
+Changed the value to capture text instead of int, then change it to int before the new try catch to accurately calculate and display it:
+if (values.containsKey(key)) {
+    throw new IllegalArgumentException("Duplicate key: " + key);
+}
+
+int val;
+try {
+    val = Integer.parseInt(value);
+} catch (NumberFormatException e) {
+    throw new IllegalArgumentException(key + " must be an integer");
+}

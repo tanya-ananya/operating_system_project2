@@ -1,0 +1,15 @@
+Language: Java
+JRE: 25.0.4.1
+Seed: 7
+
+Errors: workers, reject missing, unknown, or duplicate keys, noninteger values, and out-of-range
+values are marked with a clear error. This is handled in the Config.java file where each value is validated and given an error message when the right one isn't entered. 
+
+This line handles an unknown key:
+throw new IllegalArgumentException("Unknown key: " + key);
+This line handles out of range values:
+throw new IllegalArgumentException(key + " is out of range: " + value);
+This line handles missing keys:
+throw new IllegalArgumentException("Missing key '" + key + "'");
+This line handles correct keys and values:
+throw new IllegalArgumentException("Please enter correct key and value");
