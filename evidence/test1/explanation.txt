@@ -21,3 +21,7 @@ try {
 } catch (NumberFormatException e) {
     throw new IllegalArgumentException(key + " must be an integer");
 }
+
+Another problem with the checks is that blank spaces aren't being ignored. Instead, it's triggering an error and outputing "Please enter correct key and value". To fix this, a trim has been added to the line.
+Previously: String line = lines.get(x);
+Fix: String line = lines.get(x).trim();

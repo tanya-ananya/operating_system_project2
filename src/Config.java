@@ -28,7 +28,7 @@ public class Config {
         Map<String, Integer> values = new HashMap<>();
 
         for (int x = 0; x < lines.size(); x++) {
-            String line = lines.get(x);
+            String line = lines.get(x).trim();
 
             if (line.isEmpty() || line.startsWith("#")) {
                 continue;
