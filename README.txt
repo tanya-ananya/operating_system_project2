@@ -1,4 +1,4 @@
-# Project 2 - Concurrent Job Processing
+## Project 2 - Concurrent Job Processing
 
 Language: Java
 Operating System: Mac
