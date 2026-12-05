@@ -1,0 +1,8 @@
+Commands:
+javac -d out evidence/smoke/SmokeTest.java
+java -cp out SmokeTest
+
+Results:
+Running thread: second_worker
+Running thread: first_worker
+Final main threads

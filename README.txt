@@ -28,6 +28,9 @@ OS_project2/
        |_ Config.java        old config file with errors (before fixes to checks) 
        |_ explanation.txt    text file containing investigation details and explanations
     |_ design.txt            text file containing design documentation and details
+    |_ smoke/                first investigation
+       |_ SmokeTest.java     written test for two workers and print order 
+       |_ explanation.txt    text file containing commands and outputs from smoke test
  |_ traces/                  raw traces organized by mode and test, five stress runs per mode summaries, checker verdicts and exit statuses, invalid-input output, and clearly labeled corrupted copies
  |_ AI_USE.txt               disclosed AI usage throughout project. AI use is also disclosed in investigations regarding debugging.
  |_ README.txt               environment, exact build/run/checker/test instructions, file organization, and limitations
