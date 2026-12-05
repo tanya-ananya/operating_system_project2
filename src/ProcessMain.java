@@ -31,5 +31,16 @@ public class ProcessMain {
             " | capacity = " + config.capacity + 
             " | delay_ms = " + config.delayMs
         );
+
+        for (int p = 0; p < config.producers; p++) {
+            for (int id = p + 1; id <= config.jobs; id += config.producers) {
+                Jobs job = new Jobs(id, config.seed);
+                System.out.println("producer=" + p
+                    + " id=" + job.id
+                    + " payload=" + job.payload
+                    + " units=" + job.units
+                    + " result=" + job.result());
+            }
+        }
     }
 }
