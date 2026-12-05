@@ -13,7 +13,7 @@ Run: java -cp out ProcessMain cv config/public.cfg or java -cp out ProcessMain s
 File: config/public.cfg
 There is one key = value per line. The keys accepted are: mode, seed, jobs, producers, consumers, capacity, and delay ms. Lines that start with '#' and blank spaces are ignored.
 
-#File System
+# File System
 OS_project2/
  |_ src/                     final race experiment and both queue modes, plus any build files
     |_ Config.java           reads and checks configurations
