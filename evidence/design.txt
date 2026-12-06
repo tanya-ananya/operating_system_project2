@@ -31,4 +31,10 @@ The result calculation is: payload * units + id;
 
 Each consumer handles one job at a time. Removes a job, releases queue protection, sleeps for units*delay_ms milliseconds when delay_ms > 0, compute its result, and record DONE before taking another record. The delay models processing; never use it for synchronization. FIFO constrains dequeue order, not completion order. A FIFO work queue holds job records, not waiting threads. Condition variables and semaphores may maintain separate internal queues of waiting threads.
 
-For section 3, the first part's smoke test is programmed to work with two threads and output a final main-thread message.
+For section 3, the first part's smoke test is programmed to work with two threads and output a final main-thread message. An AtomicInteger is used in CtrlRace to handle the threads. 
+Part 1 command: javac -d out src/*.java and ava -cp out CtrlRace
+Output: Current counter is 2
+Part 2 command: javac -d out src/*.java and ava -cp out CtrlRace
+Output: Current counter is 1
+
+In the other sections, a controlled race is simulated with a forced and repaired version to examine how mutex and counters work with different threads and shared resources. Both were implemented with AtomicInteger, CyclicBarrier, and ReentrantLock to have an atomic integer, form a barrier, and implement amutex. Counters are displayed. Read and Write functions are created to manage each task.

@@ -1,0 +1,58 @@
+This investigation takes place in Section 3, part 4: Repair the increment.
+
+After completing the second version of the CtrlRace file, the forced and required task versions were tested with commands and output the wrong calculations. 
+
+The following is the Forced version's case:
+Command:
+javac -d out src/*.java
+java -cp out CtrlRace_v2 forced
+
+Command one's output:
+counter = 0
+first_worker: WRITE private temp = 0 | private newValue = 1 | counter = 0
+second_worker: WRITE private temp = 0 | private newValue = 1 | counter = 0
+final counter = 0
+
+When tracing the file, the final counter must be 1 and show both reads. However, the output shows that the final counter is 0 and does not show the reads. 
+
+The following is the Repaired version's case:
+Command:
+javac -d out src/*.java
+java -cp out CtrlRace_v2 forced
+
+Command two's output:
+counter = 0
+first_worker: READ counter = 0 | private temp = 0
+first_worker: WRITE private temp = 0 | private newValue = 1 | counter = 0
+second_worker: READ counter = 0 | private temp = 0
+second_worker: WRITE private temp = 0 | private newValue = 1 | counter = 0
+final counter = 0
+
+When tracing the file, the final counter must be 2 but the output shows that the final counter is 0. The mutex fails to properly contain the operations that lead to the expected value of 2. 
+
+This problem was discovered using AI to debug. The issue was with the write(), which only prints a message and doesn't store the value. As for the missing reads, the Forced version does not perform a read(), and only performs a get(). 
+
+Changes made to fix problem:
+- int temp = counter.get(); in forcedVersion is changed to int temp = read(); in order to complete the reads.
+- added a step counter to trace with numbers: private static int step = 0;
+- added a print() function to trace steps and structure prints:
+    private static synchronized void print(String message) {
+        step++;
+        System.out.println(step + ". " + message);
+    }
+- added counter.set(newVal); to store the value in write()
+
+New results:
+java -cp out CtrlRace_v2 forced
+1. counter = 0
+2. second_worker: WRITE private temp = 0 | private newValue = 1 | counter = 1
+3. first_worker: WRITE private temp = 0 | private newValue = 1 | counter = 1
+4. final counter = 1
+
+java -cp out CtrlRace_v2 repaired
+1. counter = 0
+2. first_worker: READ counter = 0 | private temp = 0
+3. first_worker: WRITE private temp = 0 | private newValue = 1 | counter = 1
+4. second_worker: READ counter = 1 | private temp = 1
+5. second_worker: WRITE private temp = 1 | private newValue = 2 | counter = 2
+6. final counter = 2
