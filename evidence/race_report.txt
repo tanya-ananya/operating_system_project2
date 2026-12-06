@@ -1,0 +1,33 @@
+Required race outputs
+- Source for the forced and repaired versions, with build and run instructions: 
+    javac -d out src/*.java
+    java -cp out CtrlRace_v2.java forced
+    java -cp out CtrlRace_v2.java repaired
+
+- A numbered trace of the forced execution showing each worker, each read and write, private values, and the
+final counter; also preserve the repaired execution output:
+    1. counter = 0
+    2. first_worker: READ counter = 0 | private temp = 0
+    3. second_worker: READ counter = 0 | private temp = 0
+    4. first_worker: WRITE private temp = 0 | private newValue = 1 | counter = 1
+    5. second_worker: WRITE private temp = 0 | private newValue = 1 | counter = 1
+    6. final counter = 1
+
+    1. counter = 0
+    2. first_worker: READ counter = 0 | private temp = 0
+    3. first_worker: WRITE private temp = 0 | private newValue = 1 | counter = 1
+    4. second_worker: READ counter = 1 | private temp = 1
+    5. second_worker: WRITE private temp = 1 | private newValue = 2 | counter = 2
+    6. final counter = 2
+
+- An explanation of why the forced result is guaranteed, why atomic loads and stores did not make the full
+increment atomic, and why a barrier inside the locked increment could deadlock. Identify the gates and locks
+in your source:
+    The forced result is guaranteed because both threads view counter as 0, rather than the first thread completing, then the second thread getting the updated version. The atomic loads and stores did not make the full increment atomic because it's isolated to only that specific action. The barrier inside the locked increment can deadlock because the read, add, write action can be preempted. 
+    Gates and locks: 
+        - private static final CyclicBarrier barrier = new CyclicBarrier(2);
+        - private static final ReentrantLock mutex = new ReentrantLock();
+        - mutex.lock(); & mutex.unlock();
+        - private static synchronized int read()
+        - private static synchronized void write(int temp, int newVal)
+        - private static synchronized void print(String message) {

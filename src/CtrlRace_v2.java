@@ -5,14 +5,14 @@ import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.locks.ReentrantLock;
 
 public class CtrlRace_v2 {
-    private static AtomicInteger counter = new AtomicInteger(0);
-    private static CyclicBarrier barrier = new CyclicBarrier(2);
-    private static ReentrantLock mutex = new ReentrantLock();
+    private static final AtomicInteger counter = new AtomicInteger(0);
+    private static final CyclicBarrier barrier = new CyclicBarrier(2);
+    private static final ReentrantLock mutex = new ReentrantLock();
     private static int step = 0;
     
     public static void main(String[] args) throws InterruptedException {
         Runnable forcedVersion = () -> {
-            int temp = counter.get();
+            int temp = read();
             try {
                 barrier.await();
             } catch (InterruptedException | BrokenBarrierException e) {
@@ -51,13 +51,13 @@ public class CtrlRace_v2 {
         print("final counter = " + counter.get());
     }
 
-    private static int read() {
+    private static synchronized int read() {
         int temp = counter.get();
         print(Thread.currentThread().getName() + ": READ counter = " + temp + " | private temp = " + temp);
         return temp;
     }
 
-    private static void write(int temp, int newVal) {
+    private static synchronized void write(int temp, int newVal) {
         counter.set(newVal);
         print(Thread.currentThread().getName() + ": WRITE private temp = " + temp + " | private newValue = " + newVal + " | counter = " + counter.get());
     }

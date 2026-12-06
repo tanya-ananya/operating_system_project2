@@ -41,13 +41,16 @@ Changes made to fix problem:
         System.out.println(step + ". " + message);
     }
 - added counter.set(newVal); to store the value in write()
+- added 'synchronized' to read and write
 
 New results:
 java -cp out CtrlRace_v2 forced
 1. counter = 0
-2. second_worker: WRITE private temp = 0 | private newValue = 1 | counter = 1
-3. first_worker: WRITE private temp = 0 | private newValue = 1 | counter = 1
-4. final counter = 1
+2. first_worker: READ counter = 0 | private temp = 0
+3. second_worker: READ counter = 0 | private temp = 0
+4. first_worker: WRITE private temp = 0 | private newValue = 1 | counter = 1
+5. second_worker: WRITE private temp = 0 | private newValue = 1 | counter = 1
+6. final counter = 1
 
 java -cp out CtrlRace_v2 repaired
 1. counter = 0

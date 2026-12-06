@@ -7,9 +7,9 @@ import java.util.List;
 import java.util.Map;
 
 public class Config {
-    private static String[] KEYS = {"seed", "jobs", "producers", "consumers", "capacity", "delay_ms"};
-    private static int[] MIN = {0, 0, 1, 1, 1, 0};
-    private static int[] MAX = {9999, 10000, 8, 8, 64, 10};
+    private static final String[] KEYS = {"seed", "jobs", "producers", "consumers", "capacity", "delay_ms"};
+    private static final int[] MIN = {0, 0, 1, 1, 1, 0};
+    private static final int[] MAX = {9999, 10000, 8, 8, 64, 10};
 
     public int seed, jobs, producers, consumers, capacity, delayMs;
 
