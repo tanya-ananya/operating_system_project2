@@ -13,6 +13,25 @@ Configuration:
 File: config/public.cfg
 There is one key = value per line. The keys accepted are: mode, seed, jobs, producers, consumers, capacity, and delay ms. Lines that start with '#' and blank spaces are ignored.
 
+Build: 
+javac -d out src/*.java
+javac -d out evidence/smoke/SmokeTest.java
+
+Section 3: java -cp out SmokeTest
+
+CtrlRace:
+java -cp out CtrlRace_v2 forced
+java -cp out CtrlRace_v2 repaired
+
+Queue:
+java -cp out ProcessMain cv config/public.cfg
+java -cp out ProcessMain sem config/public.cfg
+
+Traces:
+javac -d out src/*.java
+java -cp out ProcessMain cv config/public.cfg traces/cv/public
+java -cp out ProcessMain sem config/public.cfg traces/sem/public
+
 File System
 OS_project2/
  |_ src/                     final race experiment and both queue modes, plus any build files
@@ -45,3 +64,4 @@ CyclicBarrier for Section 3, part 2: https://www.geeksforgeeks.org/java/cyclicba
 Locks in Multi-Threaded: https://www.geeksforgeeks.org/java/how-to-use-locks-in-multi-threaded-java-program/
 Atomic Integer: https://medium.com/@reetesh043/understanding-atomic-integer-in-java-c0f2aafe6837
 Reentrant Lock: https://www.geeksforgeeks.org/java/reentrant-lock-in-java/
+setUncaughtExceptionHandler: https://medium.com/@rakeshkumarmoon/java-uncaughtexceptionhandler-hidden-gem-of-exception-handling-83feae7fca00

@@ -38,3 +38,5 @@ Part 2 command: javac -d out src/*.java and ava -cp out CtrlRace
 Output: Current counter is 1
 
 In the other sections, a controlled race is simulated with a forced and repaired version to examine how mutex and counters work with different threads and shared resources. Both were implemented with AtomicInteger, CyclicBarrier, and ReentrantLock to have an atomic integer, form a barrier, and implement amutex. Counters are displayed. Read and Write functions are created to manage each task.
+
+In section four's programming for CV Queue, there is an abstract class implemented to ensure that there is only one put and get supplied by the subclass. items is private to ensure it can work with the deque. There are locks implemented to safely protect actions and shared spaces. For Semaphore Queue, the acquire and release both work to implement the semaphore and protect the shared space. For shutdown, the consumers and producers will start and main will join all producers and have one stop per consumer, which will get records. 
