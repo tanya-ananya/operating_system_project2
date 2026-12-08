@@ -1,0 +1,9 @@
+PASS
+jobs=12
+produced=12
+dequeued=12
+completed=12
+result_sum=12664
+stops=2
+events=40
+exit=0

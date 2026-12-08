@@ -1,0 +1,54 @@
+Language: Java
+JDK: 25.0.1
+Seed: 7
+Operating System: MacOS
+
+Errors: workers, reject missing, unknown, or duplicate keys, noninteger values, and out-of-range
+values are marked with a clear error. This is handled in the Config.java file where each value is validated and given an error message when the right one isn't entered. 
+
+This line handles an unknown key:
+throw new IllegalArgumentException("Unknown key: " + key);
+This line handles out of range values:
+throw new IllegalArgumentException(key + " is out of range: " + value);
+This line handles missing keys:
+throw new IllegalArgumentException("Missing key '" + key + "'");
+This line handles instances where there isn't a proper equal sign:
+throw new IllegalArgumentException("Please enter correct key and value");
+This line handles duplicate keys:
+throw new IllegalArgumentException("Duplicate key: " + key);
+This line handles noninteger values:
+throw new IllegalArgumentException(key + " must be an integer");
+
+When there is a Config error, exit with status 2 is triggered. The mode is inputted. 
+
+Producers start at 0 and increase for the numbering. 
+The following order is followed:
+producer=[number] id=[number] payload=[number] units=[number] result=[number]
+The producer calculation is: (37 * id + 11 * seed) % 1000
+The units calculation is: 1 + ((id + seed) % 5)
+The result calculation is: payload * units + id;
+
+Each consumer handles one job at a time. Removes a job, releases queue protection, sleeps for units*delay_ms milliseconds when delay_ms > 0, compute its result, and record DONE before taking another record. The delay models processing; never use it for synchronization. FIFO constrains dequeue order, not completion order. A FIFO work queue holds job records, not waiting threads. Condition variables and semaphores may maintain separate internal queues of waiting threads.
+
+For section 3, the first part's smoke test is programmed to work with two threads and output a final main-thread message. An AtomicInteger is used in CtrlRace to handle the threads. 
+Part 1 command: javac -d out src/*.java and ava -cp out CtrlRace
+Output: Current counter is 2
+Part 2 command: javac -d out src/*.java and ava -cp out CtrlRace
+Output: Current counter is 1
+
+In the other sections, a controlled race is simulated with a forced and repaired version to examine how mutex and counters work with different threads and shared resources. Both were implemented with AtomicInteger, CyclicBarrier, and ReentrantLock to have an atomic integer, form a barrier, and implement amutex. Counters are displayed. Read and Write functions are created to manage each task.
+
+In section four's programming for CV Queue, there is an abstract class implemented to ensure that there is only one put and get supplied by the subclass. items is private to ensure it can work with the deque. There are locks implemented to safely protect actions and shared spaces. For Semaphore Queue, the acquire and release both work to implement the semaphore and protect the shared space. For shutdown, the consumers and producers will start and main will join all producers and have one stop per consumer, which will get records. 
+
+In section five, semaphore and condition variables are implemented. The semaphore is built as a queue where the acquire function will acquire a token and release function will add one. empty is a an amount of empty spots available and full is the number of spots filled.
+
+In section six, the independent test is a separate test that receives only a saved six-key configuration and one
+events.csv file. It uses a pass and fail to trace the program as it runs, showing the different portions. Real job ID are 1 thorugh the number and used tp verify ownership. Exactly one ENQ, one DEQ, and one DONE per real job are required. A consumer must finish its current job before taking another record. Different consumers may complete in any order. C unique STOP IDs, STOP1 through STOPC, enqueued by MAIN are required.
+
+Section 7 is a test matrix with expected outcomes where each valid run will terminate, pass the checker, and have produced=dequeued=completed=jobs with the formula-derived result_sum. The no-work case has all real-job counts and result_sum equal to 0, but still enqueues and removes four STOP records. It also has two corrupted test traces. 
+
+Invariants:
+Full queue maintains track of number of jobs available and empty queue maintains number of spots for producers to add jobs. The queues follow FIFO (first in, first out). 0 <= occupancy <= capacity. Occupancy is equal to the number of queued records. Real jobs can only be processed once.
+
+Shutdown Plan:
+Main will join all producers, consumers will exit after they complete, 

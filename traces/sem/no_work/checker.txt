@@ -1,0 +1,9 @@
+PASS
+jobs=0
+produced=0
+dequeued=0
+completed=0
+result_sum=0
+stops=4
+events=8
+exit=0

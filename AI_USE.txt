@@ -1,3 +1,7 @@
 In the programming for section one, AI was used to debug the issue with duplicate seeds. The problem area was identified by the AI agent in Config.java.
 
 In the programming for section three, AI was used to debug the issue with wrong counter updates displayed after each version was run. 
+
+Beyond investigations, AI was used to debug most files in src/ excluding v2.  The agent used to debug is Copilot.
+
+To debug, I hovered over the errors, copied the error message, then the line, and prompted it to explain the bug. To test and verify afterwards, I did a trace where possible and ran the program.

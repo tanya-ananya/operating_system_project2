@@ -1,0 +1,2 @@
+Error: producers must be an integer
+exit=2

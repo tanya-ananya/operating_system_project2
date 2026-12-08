@@ -1,4 +1,4 @@
-This test was run in Section One's progeamming. After adding another seed at the end of evidence/test1/public_test1.cfg (this was run in config/ to test), the output was seed = 8. The duplicate seed was not flagged for an error. 
+This test was run in Section One's programming. After adding another seed at the end of evidence/test1/public_test1.cfg (this was run in config/ to test), the output was seed = 8. The duplicate seed was not flagged for an error. 
 
 After tracing the Config file (the currently tested one is copied in evidence/test1/Config.java), the issue is there isn't a proper check for duplicate seeds. Another issue was found where the check for empty lines is using line.isBlank instead of line.isEmpty. AI was used to debug at this error.
 

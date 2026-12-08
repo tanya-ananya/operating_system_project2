@@ -1,3 +1,0 @@
-- add commands to README
-
-- edge cases?

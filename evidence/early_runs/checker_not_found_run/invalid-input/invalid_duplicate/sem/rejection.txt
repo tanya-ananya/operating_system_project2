@@ -1,0 +1,2 @@
+Error: Duplicate key: seed
+exit=2

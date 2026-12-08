@@ -1,0 +1,29 @@
+FAIL traces/cv/public queue_exit=0 checker_exit=1
+FAIL traces/cv/tiny_buffer queue_exit=0 checker_exit=1
+FAIL traces/cv/no_work queue_exit=0 checker_exit=1
+FAIL traces/cv/few_jobs queue_exit=0 checker_exit=1
+FAIL traces/cv/personal_workload queue_exit=0 checker_exit=1
+FAIL traces/cv/stress/run1 queue_exit=0 checker_exit=1
+FAIL traces/cv/stress/run2 queue_exit=0 checker_exit=1
+FAIL traces/cv/stress/run3 queue_exit=0 checker_exit=1
+FAIL traces/cv/stress/run4 queue_exit=0 checker_exit=1
+FAIL traces/cv/stress/run5 queue_exit=0 checker_exit=1
+FAIL traces/sem/public queue_exit=0 checker_exit=1
+FAIL traces/sem/tiny_buffer queue_exit=0 checker_exit=1
+FAIL traces/sem/no_work queue_exit=0 checker_exit=1
+FAIL traces/sem/few_jobs queue_exit=0 checker_exit=1
+FAIL traces/sem/personal_workload queue_exit=0 checker_exit=1
+FAIL traces/sem/stress/run1 queue_exit=0 checker_exit=1
+FAIL traces/sem/stress/run2 queue_exit=0 checker_exit=1
+FAIL traces/sem/stress/run3 queue_exit=0 checker_exit=1
+FAIL traces/sem/stress/run4 queue_exit=0 checker_exit=1
+FAIL traces/sem/stress/run5 queue_exit=0 checker_exit=1
+OK   traces/invalid-input/invalid_missing/cv exit=2 (rejection expected)
+OK   traces/invalid-input/invalid_missing/sem exit=2 (rejection expected)
+OK   traces/invalid-input/invalid_duplicate/cv exit=2 (rejection expected)
+OK   traces/invalid-input/invalid_duplicate/sem exit=2 (rejection expected)
+OK   traces/invalid-input/invalid_integer/cv exit=2 (rejection expected)
+OK   traces/invalid-input/invalid_integer/sem exit=2 (rejection expected)
+OK   traces/invalid-input/invalid_capacity/cv exit=2 (rejection expected)
+OK   traces/invalid-input/invalid_capacity/sem exit=2 (rejection expected)
+failures=20
