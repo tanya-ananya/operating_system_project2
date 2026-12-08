@@ -4,4 +4,4 @@ In the programming for section three, AI was used to debug the issue with wrong 
 
 Beyond investigations, AI was used to debug most files in src/ excluding v2.  The agent used to debug is Copilot.
 
-To debug, I hovered over the errors, copied the error message, then the line, and prompted it to explain the bug. To test and verify afterwards, I did a trace where possible and ran the program.
+To debug, I hovered over the errors, copied the error message, then the line, and prompted it to explain the bug. To test and verify afterwards, I did a trace where possible and ran the program. 
