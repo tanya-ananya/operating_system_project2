@@ -1,0 +1,71 @@
+commit b73752e073d9ecd17a2e43a68e75a5478bbd0a31
+Author: “tanya-ananya” <“taaruni.ananya@gmail.com”>
+Date:   Mon Dec 7 23:21:57 2026 -0500
+
+    added pdf
+
+commit eaad95b24c1c6c739df7be8b32a036a96e322fcf
+Author: “tanya-ananya” <“taaruni.ananya@gmail.com”>
+Date:   Mon Dec 7 23:20:12 2026 -0500
+
+    completed project
+
+commit 62bfe1d254db2fee07aed53c624f56f0589d1f79
+Author: “tanya-ananya” <“taaruni.ananya@gmail.com”>
+Date:   Mon Dec 7 00:31:17 2026 -0500
+
+    completed section 5
+
+commit c4131512c747fa7cb0b9b95fb11c12f862812251
+Author: “tanya-ananya” <“taaruni.ananya@gmail.com”>
+Date:   Sun Dec 6 00:55:57 2026 -0500
+
+    updated section 3 code
+
+commit 4a424d5db004a60364e7fed100f8d499c88c4659
+Author: “tanya-ananya” <“taaruni.ananya@gmail.com”>
+Date:   Sun Dec 6 00:01:19 2026 -0500
+
+    completed section 3
+
+commit 76e2920d44d74d681768266ec924bc1d572afe71
+Author: “tanya-ananya” <“taaruni.ananya@gmail.com”>
+Date:   Fri Dec 4 23:22:03 2026 -0500
+
+    section, part 1
+
+commit 91a5dde409788877d82fb82f1a348fc01412f03a
+Author: Taaruni Ananya <106027676+tanya-ananya@users.noreply.github.com>
+Date:   Fri Dec 4 21:34:42 2026 -0500
+
+    Update project title formatting in README
+
+commit ceee13d23ab2dfff28624a1b6d47d695d557fbb2
+Author: Taaruni Ananya <106027676+tanya-ananya@users.noreply.github.com>
+Date:   Fri Dec 4 21:31:26 2026 -0500
+
+    Fix formatting in README.txt for clarity
+
+commit 135881b4e7ece1ff069dced34d9475daed1824c7
+Author: “tanya-ananya” <“taaruni.ananya@gmail.com”>
+Date:   Fri Dec 4 21:21:15 2026 -0500
+
+    completed section 2
+
+commit 32ad09c8719d6e258edb55be9fb7ef52ddbaa1ec
+Author: “tanya-ananya” <“taaruni.ananya@gmail.com”>
+Date:   Fri Dec 4 00:08:50 2026 -0500
+
+    section 1 investigation updated
+
+commit b79ffd7336449844bf6abbe1c8ea4500e9ac2dd0
+Author: “tanya-ananya” <“taaruni.ananya@gmail.com”>
+Date:   Thu Dec 3 23:42:34 2026 -0500
+
+    completed section 1
+
+commit e7e0a3241bd42d0ffc5c7f5c13cf4bca488e6fe2
+Author: “tanya-ananya” <“taaruni.ananya@gmail.com”>
+Date:   Wed Dec 2 20:45:47 2026 -0500
+
+    set up folders
